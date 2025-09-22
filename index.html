@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>화학 반응식 변환기</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f0f4f9;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.4em;
+      margin-bottom: 20px;
+    }
+    textarea {
+      width: 90%;
+      height: 60px;
+      margin: 10px 0;
+      font-size: 1em;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 10px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>화학 반응식 변환기</h1>
+  
+  <textarea id="inputBox" placeholder="예: H2 + O2"></textarea>
+  <br>
+  <button onclick="convertReaction()">전환</button>
+  <br>
+  <textarea id="outputBox" placeholder="반응식 출력" readonly></textarea>
+  <textarea id="processBox" placeholder="계산 과정 출력" readonly></textarea>
+
+  <script>
+    function normalizeInput(str) {
+      return str.replace(/\s+/g, "").toUpperCase(); // 공백 제거 + 대문자화
+    }
+
+    function convertReaction() {
+      const input = normalizeInput(document.getElementById("inputBox").value);
+      const outputBox = document.getElementById("outputBox");
+      const processBox = document.getElementById("processBox");
+
+      let reaction = "";
+      let process = "";
+
+      // 반응식 사전 (다양한 입력 대응)
+      const reactions = {
+        "H2+O2": {
+          eq: "2H2 + O2 → 2H2O",
+          step: "수소와 산소를 반응시켜 물을 만듭니다. 계수를 맞추기 위해 H2 앞에 2를 붙였습니다."
+        },
+        "C+O2": {
+          eq: "C + O2 → CO2",
+          step: "탄소 1원자와 산소 분자가 반응해 이산화탄소가 생성됩니다."
+        },
+        "NA+CL2": {
+          eq: "2Na + Cl2 → 2NaCl",
+          step: "나트륨 2원자와 염소 분자가 반응해 염화나트륨 2분자를 만듭니다."
+        },
+        "CH4+O2": {
+          eq: "CH4 + 2O2 → CO2 + 2H2O",
+          step: "메탄 연소 반응입니다. 산소 2분자가 필요하며, 생성물은 이산화탄소와 물입니다."
+        },
+        "HCL+NAOH": {
+          eq: "HCl + NaOH → NaCl + H2O",
+          step: "산-염기 중화 반응입니다. 염화나트륨과 물이 생성됩니다."
+        },
+        "FE+O2": {
+          eq: "4Fe + 3O2 → 2Fe2O3",
+          step: "철과 산소가 반응해 산화철(III)을 만듭니다."
+        }
+      };
+
+      if (reactions[input]) {
+        reaction = reactions[input].eq;
+        process = reactions[input].step;
+      } else {
+        reaction = "등록되지 않은 반응식입니다.";
+        process = "사전에 없는 화학식입니다.";
+      }
+
+      outputBox.value = reaction;
+      processBox.value = process;
+    }
+  </script>
+</body>
+</html>
